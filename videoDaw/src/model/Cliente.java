@@ -15,10 +15,10 @@ public class Cliente {
     private Pelicula[] peliculasAlquiladas;
 
     // Constructor
-
     public Cliente(String DNI, String nombre, String codSocio,
                    String direccion, LocalDate fechaNacimiento) {
 
+        //que el DNI esté bien formado
         if (DNI == null || !DNI.matches("[0-9]{8}[A-Za-z]")) {
             throw new IllegalArgumentException("DNI no válido");
         }
@@ -34,7 +34,7 @@ public class Cliente {
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
         this.fechaBaja = null;
-        this.peliculasAlquiladas = new Pelicula[0];
+        this.peliculasAlquiladas = new Pelicula[10];
     }
 
     // Getters
@@ -69,7 +69,6 @@ public class Cliente {
     }
 
     // Muestra información cliente
-
     public String mostrarInfoCliente() {
         return this.toString();
     }
@@ -88,7 +87,6 @@ public class Cliente {
             sb.append("No tiene películas alquiladas.\n");
 
         } else {
-
             for (int i = 0; i < peliculasAlquiladas.length; i++) {
 
                 sb.append(peliculasAlquiladas[i].mostrarInfoPelicula());
@@ -120,7 +118,6 @@ public class Cliente {
         );
 
         peliculasAlquiladas[peliculasAlquiladas.length - 1] = p;
-
         return true;
     }
 
@@ -156,9 +153,7 @@ public class Cliente {
                 j++;
             }
         }
-
         peliculasAlquiladas = nuevoArray;
-
         return true;
     }
 
@@ -170,9 +165,7 @@ public class Cliente {
                 peliculasAlquiladas.length > 0) {
             return false;
         }
-
         this.fechaBaja = LocalDate.now();
-
         return true;
     }
 

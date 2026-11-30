@@ -1,5 +1,10 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+import model.Cliente;
+import model.Pelicula;
+import model.VideoDaw;
+import model.Genero;
+
 void main() {
+    final String DNIPattern = "[0-9]{8}[A-Za-z]";
 
 }
