@@ -183,6 +183,11 @@ public class VideoDaw {
         p.setAlquilada(true);
         p.setFechaAlquiler(LocalDateTime.now());
 
+        IO.println("¿Está alquilada?: " + p.isAlquilada());
+        IO.println("Fecha de alquiler: " + p.getFechaAlquiler());
+
+        IO.println("Películas alquiladas por el cliente:");
+        IO.println(c.mostrarPeliculasAlquiladas());
         return true;
     }
 
@@ -210,6 +215,7 @@ public class VideoDaw {
         // Calculamos las horas transcurridas desde el alquiler.
         long horas = Duration.between(
                 fechaAlquiler, LocalDateTime.now()).toHours();
+        horas = 49;
 
         // Eliminamos la película del array del cliente.
         Pelicula[] peliculasCliente = c.getPeliculasAlquiladas();
@@ -233,8 +239,11 @@ public class VideoDaw {
         p.setFechaAlquiler(null);
 
         if (horas > 48) {
-            System.out.println("ADVERTENCIA: Se ha superado el plazo de 48 horas.");
+            IO.println("ADVERTENCIA: Se ha superado el plazo de 48 horas.");
         }
+        IO.println("¿Está alquilada?: " + p.isAlquilada());
+        IO.println("Fecha de alquiler: " + p.getFechaAlquiler());
+        IO.println(c.mostrarPeliculasAlquiladas());
 
         return true;
     }
