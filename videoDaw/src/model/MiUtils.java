@@ -1,48 +1,48 @@
 package model;
 import java.util.Scanner;
+
 public class MiUtils {
 
-    public static String generarMenuOpciones(String[] opciones){
-        IO.println("Por favor escoja la opción que desee");
-        if (opciones.length > 0){
-            for (String opcion: opciones){
-                IO.println(opcion);
-            }
-            Scanner sc = new Scanner(System.in);
-            return sc.nextLine();
-        }
-        return "";
-    }
+    private static final Scanner sc = new Scanner(System.in);
 
-    public static String leerTextoPantalla(String mensaje){
-        Scanner sc = new Scanner(System.in);
-        IO.println(mensaje);
+    // Lee un texto introducido por teclado.
+    public static String leerTextoPantalla(String mensaje) {
+        System.out.println(mensaje);
         return sc.nextLine();
     }
 
-    public static boolean comprobarPatron(String patron, String texto){
-        boolean isOk = false;
-        isOk = texto.matches(patron);
-        return isOk;
+    // Comprueba si un texto cumple una expresión regular.
+    public static boolean comprobarPatron(String texto, String patron) {
+        return texto.matches(patron);
     }
 
-    public static String comprobarPatronRepetidamente(String patron,String mensaje){
-        boolean is0k = false;
-        String texto = "";
+    // Repite la lectura hasta que el texto sea válido.
+    public static String comprobarPatronRepetidamente(
+            String mensaje, String patron) {
 
-        do{
-            texto = MiUtils.leerTextoPantalla(mensaje);
-            is0k = MiUtils.comprobarPatron(patron, texto);
-            if (!is0k){
-                IO.println("El formato es incorrecto, vuelva a intentarlo");
+        String texto;
+
+        do {
+            texto = leerTextoPantalla(mensaje);
+
+            if (!comprobarPatron(texto, patron)) {
+                System.out.println("Formato incorrecto.");
             }
-        }while (!is0k);
+
+        } while (!comprobarPatron(texto, patron));
+
         return texto;
     }
 
-    public static double leerDoublePantalla(String mensaje){
-        Scanner sc = new Scanner(System.in);
-        IO.println(mensaje);
-        return sc.nextDouble();
+    // Muestra un menú y devuelve la opción elegida.
+    public static String generarMenuOpciones(String[] opciones) {
+
+        System.out.println("\n--- MENÚ VIDEODAW ---");
+
+        for (String opcion : opciones) {
+            System.out.println(opcion);
+        }
+
+        return leerTextoPantalla("Seleccione una opción:");
     }
 }

@@ -14,11 +14,13 @@ public class Pelicula {
     private LocalDateTime fechaAlquiler;
     private boolean isAlquilada;
 
-    // Formato para mostrar la fecha y hora del alquiler
-    private final DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+    private final DateTimeFormatter dtf =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
+    // Constructor: crea una película nueva.
     public Pelicula(String cod, String titulo, Genero genero,
                     LocalDate fechaRegistro) {
+
         this.cod = cod;
         this.titulo = titulo;
         this.genero = genero;
@@ -28,132 +30,73 @@ public class Pelicula {
         this.isAlquilada = false;
     }
 
-    // GETTERS: permiten consultar los atributos privados
-
+    // Getters.
     public String getCod() {
-        return this.cod;
+        return cod;
     }
 
     public String getTitulo() {
-        return this.titulo;
+        return titulo;
     }
 
     public Genero getGenero() {
-        return this.genero;
+        return genero;
     }
 
     public LocalDate getFechaRegistro() {
-        return this.fechaRegistro;
+        return fechaRegistro;
     }
 
     public LocalDate getFechaBaja() {
-        return this.fechaBaja;
+        return fechaBaja;
     }
 
     public LocalDateTime getFechaAlquiler() {
-        return this.fechaAlquiler;
+        return fechaAlquiler;
     }
 
-    // Devuelve true si está alquilada y false si está disponible
     public boolean isAlquilada() {
-        return this.isAlquilada;
+        return isAlquilada;
     }
 
-    // alquilar pelicula
+    // Setters para que VideoDaw pueda gestionar la película.
+    public void setFechaBaja(LocalDate fechaBaja) {
+        this.fechaBaja = fechaBaja;
+    }
 
-//    public boolean alquilar() {
-//
-//        // Comprobamos que no esté alquilada ni dada de baja
-//        if (this.isAlquilada || this.fechaBaja != null) {
-//            return false;
-//        }
-//
-//        // Cambiamos su estado a alquilada
-//        this.isAlquilada = true;
-//
-//        // Guardamos la fecha y hora actual del alquiler
-//        this.fechaAlquiler = LocalDateTime.now();
-//
-//        return true;
-//    }
+    public void setFechaAlquiler(LocalDateTime fechaAlquiler) {
+        this.fechaAlquiler = fechaAlquiler;
+    }
 
-//    // devolver pelicula
-//
-//    public boolean devolver() {
-//
-//        // Comprobamos que la película esté alquilada
-//        if (!this.isAlquilada) {
-//            return false;
-//        }
-//
-//        // Cambiamos su estado a disponible
-//        this.isAlquilada = false;
-//
-//        // Eliminamos la fecha del alquiler porque ya se ha devuelto
-//        this.fechaAlquiler = null;
-//
-//        return true;
-//    }
+    public void setAlquilada(boolean alquilada) {
+        this.isAlquilada = alquilada;
+    }
 
-//    // Metodo bar de baja a pelicula
-//
-//    public boolean darBaja() {
-//
-//        // No podemos dar de baja una película que esté alquilada
-//        // ni una que ya esté dada de baja
-//        if (this.isAlquilada || this.fechaBaja != null) {
-//            return false;
-//        }
-//
-//        // Guardamos la fecha actual como fecha de baja
-//        this.fechaBaja = LocalDate.now();
-//
-//        return true;
-//    }
-
-    // Mostrar información de película
-
+    // Muestra toda la información de la película.
     public String mostrarInfoPelicula() {
-
-        // Devolvemos la información utilizando el metodo toString
         return this.toString();
     }
 
-    // Mostrar toda información película
-
     @Override
     public String toString() {
-        final StringBuilder sb = new StringBuilder();
-        sb.append("Código: ").append(cod).append("\n");
-        sb.append("Titulo: ").append(titulo).append("\n");
-        sb.append("Genero: ").append(genero).append("\n");
-        sb.append("FechaRegistro: ").append(fechaRegistro).append("\n");
 
-        if (fechaBaja == null) {
-            sb.append("Fecha baja: no esta dada de baja \n");
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("Código: ").append(cod);
+        sb.append("\nTítulo: ").append(titulo);
+        sb.append("\nGénero: ").append(genero);
+        sb.append("\nFecha de registro: ").append(fechaRegistro);
+        sb.append("\nFecha de baja: ").append(fechaBaja);
+
+        if (fechaAlquiler != null) {
+            sb.append("\nFecha de alquiler: ")
+                    .append(fechaAlquiler.format(dtf));
         } else {
-            sb.append("Fecha Baja: ").append(this.fechaBaja).append("\n");
+            sb.append("\nFecha de alquiler: No alquilada");
         }
 
-        if (fechaAlquiler == null) {
-            sb.append("Fecha alquiler: No esta alquilada \n");
-        } else {
-            sb.append("Fecha Alquiler: ").append(this.fechaAlquiler.format(dtf))
-                    .append("\n");
-        }
-        sb.append("Esta alquilada?: ").append(isAlquilada).append("\n");
+        sb.append("\n¿Está alquilada?: ").append(isAlquilada);
 
         return sb.toString();
-    }
-
-    public boolean devolver() {
-        return false;
-    }
-
-    public boolean alquilar() {
-        return false;
-    }
-    public boolean darBaja(){
-        return false;
     }
 }
