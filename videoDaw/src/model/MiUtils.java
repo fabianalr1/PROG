@@ -37,7 +37,7 @@ public class MiUtils {
     // Muestra un menú y devuelve la opción elegida.
     public static String generarMenuOpciones(String[] opciones) {
 
-        System.out.println("\n--- MENÚ VIDEODAW ---");
+        System.out.println("--- MENÚ VIDEODAW ---");
 
         for (String opcion : opciones) {
             System.out.println(opcion);

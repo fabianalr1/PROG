@@ -13,14 +13,16 @@ public class VideoDaw {
     private LocalDate fechaAlta;
     private Pelicula[] peliculasRegistradas;
     private Cliente[] clientesRegistrados;
+    private int contadorClientes = 0;
+    private int contadorPeliculas = 0;
 
     // Constructor.
     public VideoDaw(String CIF, String direccion, LocalDate fechaAlta) {
         this.CIF = CIF;
         this.direccion = direccion;
         this.fechaAlta = fechaAlta;
-        this.peliculasRegistradas = new Pelicula[0];
-        this.clientesRegistrados = new Cliente[0];
+        this.peliculasRegistradas = new Pelicula[100];
+        this.clientesRegistrados = new Cliente[100];
     }
 
     // Getters.
@@ -46,6 +48,10 @@ public class VideoDaw {
                 clientesRegistrados.length);
     }
 
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
+    }
+
     // Muestra la información general del videoclub.
     public String mostrarInfoVideoClub() {
         return this.toString();
@@ -55,15 +61,13 @@ public class VideoDaw {
     public String mostrarPeliculasRegistradas() {
 
         StringBuilder sb = new StringBuilder();
-
-        if (peliculasRegistradas.length == 0) {
+        if (this.peliculasRegistradas.length == 0) {
             sb.append("No hay películas registradas.");
         } else {
-            for (Pelicula p : peliculasRegistradas) {
-                sb.append(p.mostrarInfoPelicula()).append("\n\n");
+            for (Pelicula p : this.peliculasRegistradas) {
+                sb.append(p.mostrarInfoPelicula()).append("\n");
             }
         }
-
         return sb.toString();
     }
 
@@ -71,30 +75,25 @@ public class VideoDaw {
     public String mostrarClientesRegistrados() {
 
         StringBuilder sb = new StringBuilder();
-
-        if (clientesRegistrados.length == 0) {
+        if (this.clientesRegistrados.length == 0) {
             sb.append("No hay clientes registrados.");
         } else {
-            for (Cliente c : clientesRegistrados) {
-                sb.append(c.mostrarInfoCliente()).append("\n\n");
+            for (Cliente c : this.clientesRegistrados) {
+                sb.append(c.mostrarInfoCliente()).append("\n");
             }
         }
-
         return sb.toString();
     }
 
     // Registra un cliente si no existe previamente.
     public boolean registrarCliente(Cliente c) {
-
         if (c == null || c.getFechaBaja() != null ||
                 clienteRegistrado(c)) {
             return false;
         }
-
-        clientesRegistrados = Arrays.copyOf(clientesRegistrados,
-                clientesRegistrados.length + 1);
-
-        clientesRegistrados[clientesRegistrados.length - 1] = c;
+        this.clientesRegistrados = Arrays.copyOf(this.clientesRegistrados,
+                this.clientesRegistrados.length + 1);
+        this.clientesRegistrados[this.clientesRegistrados.length - 1] = c;
 
         return true;
     }
@@ -106,36 +105,30 @@ public class VideoDaw {
                 peliculaRegistrada(p)) {
             return false;
         }
-
-        peliculasRegistradas = Arrays.copyOf(peliculasRegistradas,
-                peliculasRegistradas.length + 1);
-
-        peliculasRegistradas[peliculasRegistradas.length - 1] = p;
+        this.peliculasRegistradas = Arrays.copyOf(this.peliculasRegistradas,
+                this.peliculasRegistradas.length + 1);
+        this.peliculasRegistradas[this.peliculasRegistradas.length - 1] = p;
 
         return true;
     }
 
     // Comprueba si el cliente ya está registrado.
     private boolean clienteRegistrado(Cliente c) {
-
         for (Cliente cliente : clientesRegistrados) {
             if (cliente.getDNI().equalsIgnoreCase(c.getDNI())) {
                 return true;
             }
         }
-
         return false;
     }
 
     // Comprueba si la película ya está registrada.
     private boolean peliculaRegistrada(Pelicula p) {
-
         for (Pelicula pelicula : peliculasRegistradas) {
             if (pelicula.getCod().equalsIgnoreCase(p.getCod())) {
                 return true;
             }
         }
-
         return false;
     }
 
@@ -280,13 +273,11 @@ public class VideoDaw {
 
         StringBuilder sb = new StringBuilder();
 
-        sb.append("CIF: ").append(CIF);
-        sb.append("\nDirección: ").append(direccion);
-        sb.append("\nFecha de alta: ").append(fechaAlta);
-        sb.append("\nNúmero de películas: ")
-                .append(peliculasRegistradas.length);
-        sb.append("\nNúmero de clientes: ")
-                .append(clientesRegistrados.length);
+        sb.append("CIF: ").append(this.CIF).append("\n");
+        sb.append("Dirección: ").append(this.direccion).append("\n");
+        sb.append("Fecha de alta: ").append(this.fechaAlta).append("\n");
+        sb.append("Número de películas: ").append(this.peliculasRegistradas.length).append("\n");
+        sb.append("Número de clientes: ").append(this.clientesRegistrados.length).append("\n");
 
         return sb.toString();
     }

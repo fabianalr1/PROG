@@ -13,6 +13,7 @@ public class Cliente {
     private LocalDate fechaNacimiento;
     private LocalDate fechaBaja;
     private Pelicula[] peliculasAlquiladas;
+    private static int numSocio = 1;
 
     // Constructor.
     public Cliente(String DNI, String nombre, String codSocio,
@@ -29,7 +30,7 @@ public class Cliente {
 
         this.DNI = DNI;
         this.nombre = nombre;
-        this.codSocio = codSocio;
+        this.codSocio = String.format("S-%4d" , ++numSocio);
         this.direccion = direccion;
         this.fechaNacimiento = fechaNacimiento;
         this.fechaBaja = null;
@@ -85,17 +86,14 @@ public class Cliente {
     public String mostrarPeliculasAlquiladas() {
 
         StringBuilder sb = new StringBuilder();
-
-        sb.append("Películas alquiladas por ").append(nombre).append(":\n");
-
-        if (peliculasAlquiladas.length == 0) {
+        sb.append("Películas alquiladas por ").append(this.nombre).append(":\n");
+        if (this.peliculasAlquiladas.length == 0) {
             sb.append("No tiene películas alquiladas.");
         } else {
-            for (Pelicula p : peliculasAlquiladas) {
+            for (Pelicula p : this.peliculasAlquiladas) {
                 sb.append(p.mostrarInfoPelicula()).append("\n");
             }
         }
-
         return sb.toString();
     }
 
@@ -104,15 +102,23 @@ public class Cliente {
 
         StringBuilder sb = new StringBuilder();
 
-        sb.append("DNI: ").append(DNI);
-        sb.append("\nNombre: ").append(nombre);
-        sb.append("\nCódigo de socio: ").append(codSocio);
-        sb.append("\nDirección: ").append(direccion);
-        sb.append("\nFecha de nacimiento: ").append(fechaNacimiento);
-        sb.append("\nFecha de baja: ").append(fechaBaja);
-        sb.append("\nPelículas alquiladas: ")
-                .append(Arrays.toString(peliculasAlquiladas));
+        sb.append("DNI: ").append(this.DNI).append("\n");
+        sb.append("Nombre: ").append(this.nombre).append("\n");;
+        sb.append("Código de socio: ").append(this.codSocio).append("\n");;
+        sb.append("Dirección: ").append(this.direccion).append("\n");;
+        sb.append("Fecha de nacimiento: ").append(this.fechaNacimiento).append("\n");;
+        sb.append("Fecha de baja: ").append(this.fechaBaja).append("\n");;
+        sb.append("Películas alquiladas: ")
+                .append(Arrays.toString(this.peliculasAlquiladas)).append("\n");;
 
         return sb.toString();
+    }
+
+    private void aumentarPelicula(){
+        Pelicula [] pelisAux = new Pelicula[this.peliculasAlquiladas.length * 2];
+        for (int i = 0; i < this.peliculasAlquiladas.length; i++){
+            pelisAux[i] = this.peliculasAlquiladas[i];
+        }
+        this.peliculasAlquiladas = pelisAux;
     }
 }

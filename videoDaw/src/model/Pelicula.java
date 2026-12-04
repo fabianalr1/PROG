@@ -13,6 +13,7 @@ public class Pelicula {
     private LocalDate fechaBaja;
     private LocalDateTime fechaAlquiler;
     private boolean isAlquilada;
+    private static int codContador = 1;
 
     private final DateTimeFormatter dtf =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
@@ -21,7 +22,7 @@ public class Pelicula {
     public Pelicula(String cod, String titulo, Genero genero,
                     LocalDate fechaRegistro) {
 
-        this.cod = cod;
+        this.cod = String.format("P-%04d" , ++codContador);
         this.titulo = titulo;
         this.genero = genero;
         this.fechaRegistro = fechaRegistro;
@@ -32,23 +33,23 @@ public class Pelicula {
 
     // Getters.
     public String getCod() {
-        return cod;
+        return this.cod;
     }
 
     public String getTitulo() {
-        return titulo;
+        return this.titulo;
     }
 
     public Genero getGenero() {
-        return genero;
+        return this.genero;
     }
 
     public LocalDate getFechaRegistro() {
-        return fechaRegistro;
+        return this.fechaRegistro;
     }
 
     public LocalDate getFechaBaja() {
-        return fechaBaja;
+        return this.fechaBaja;
     }
 
     public LocalDateTime getFechaAlquiler() {
